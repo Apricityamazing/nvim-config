@@ -11,6 +11,7 @@ vim.pack.add({
 vim.api.nvim_set_hl(0, "TelescopeBorder", { fg = "#89b4fa" })
 
 local actions = require("telescope.actions")
+local theme = require("plugins.utils.telescope-fb-theme")
 
 require("telescope").setup({
 	defaults = {
@@ -47,13 +48,13 @@ require("telescope").setup({
 		},
 	},
 	extensions = {
-		file_browser = {
+		file_browser = vim.tbl_deep_extend("force", theme.layout(), {
 			theme = "ivy",
 			initial_mode = "normal",
 			hijack_netrw = true,
 			grouped = true,
 			collapse_dirs = true,
-		},
+		}),
 		["ui-select"] = {
 			require("telescope.themes").get_dropdown({
 				initial_mode = "normal",
